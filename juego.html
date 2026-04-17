@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>⚡ CYBERSECURITY ACADEMY - EPIC EDITION ⚡</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Fondo de partículas 3D -->
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    
+    <!-- Sistema de notificaciones flotantes -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <div class="container">
+        <!-- Header con efecto holográfico -->
+        <header class="holographic-header">
+            <div class="header-glow"></div>
+            <div class="header-top">
+                <div class="logo-section">
+                    <div class="cyber-logo">
+                        <span class="logo-bracket">&lt;</span>
+                        <span class="logo-text">CYBERSEC_ACADEMY</span>
+                        <span class="logo-bracket">/&gt;</span>
+                    </div>
+                    <div class="version-badge">v3.0 | EPIC EDITION</div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-badge">
+                        <span class="stat-icon">🎯</span>
+                        <span id="studentRank" class="rank-text">RECLUTA</span>
+                    </div>
+                    <button id="resetBtn" class="cyber-button danger">
+                        <span class="btn-icon">⟳</span>
+                        <span class="btn-text">REINICIAR SISTEMA</span>
+                    </button>
+                </div>
+            </div>
+            <div class="header-banner">
+                <div class="scanner-line"></div>
+                <p class="tagline">[ SISTEMA DE ENTRENAMIENTO AVANZADO ]</p>
+                <p class="subtitle">Simula ataques reales | Aprende defensas élite | Conviértete en Guardián</p>
+            </div>
+            <div class="warning-banner">
+                <span class="blink-icon">⚠️</span> MODO SIMULACIÓN - PROPÓSITO EDUCATIVO <span class="blink-icon">⚠️</span>
+            </div>
+        </header>
+
+        <!-- Panel de Estadísticas -->
+        <div class="stats-grid">
+            <div class="stat-card neon-blue">
+                <div class="stat-icon-large">📚</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="modulesCompleted">0</div>
+                    <div class="stat-label">MÓDULOS COMPLETADOS</div>
+                    <div class="stat-progress-bar">
+                        <div class="stat-progress-fill" id="modulesProgressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card neon-cyan">
+                <div class="stat-icon-large">🏆</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="securityScore">0</div>
+                    <div class="stat-label">PUNTUACIÓN TOTAL</div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="scoreFill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card neon-purple">
+                <div class="stat-icon-large">🔥</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="streakCount">0</div>
+                    <div class="stat-label">RACHA ACTIVA</div>
+                    <div class="streak-fire" id="streakFire">░░░░░</div>
+                </div>
+            </div>
+            <div class="stat-card neon-gold">
+                <div class="stat-icon-large">⭐</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="xpPoints">0</div>
+                    <div class="stat-label">XP TOTAL</div>
+                    <div class="xp-bar">
+                        <div class="xp-fill" id="xpFill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sistema de Niveles -->
+        <div class="level-system">
+            <div class="level-badge">
+                <div class="level-icon">👾</div>
+                <div class="level-info">
+                    <span class="level-label">NIVEL DEFENSOR</span>
+                    <span class="level-number" id="playerLevel">1</span>
+                </div>
+                <div class="level-title" id="levelTitle">CADETE DIGITAL</div>
+            </div>
+            <div class="xp-container">
+                <div class="xp-text">
+                    <span>XP: <span id="currentXP">0</span>/<span id="nextLevelXP">100</span></span>
+                    <span id="xpPercent">0%</span>
+                </div>
+                <div class="xp-bar-epic">
+                    <div class="xp-fill-epic" id="xpFillEpic" style="width: 0%"></div>
+                    <div class="xp-glow"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mapa de Misiones -->
+        <div class="missions-map">
+            <div class="map-header">
+                <h2>🗺️ MAPA DE MISIONES</h2>
+                <div class="map-controls">
+                    <button id="unlockAllBtn" class="small-cyber-btn">🔓 DESBLOQUEAR TODO</button>
+                    <button id="resetMissionsBtn" class="small-cyber-btn danger">🔄 REINICIAR MISIONES</button>
+                </div>
+            </div>
+            <div class="mission-path" id="missionPath"></div>
+        </div>
+
+        <!-- Jefe Final Semanal -->
+        <div class="boss-arena" id="bossArena">
+            <div class="boss-header">
+                <h2>🐉 JEFE FINAL SEMANAL</h2>
+                <div class="boss-timer" id="bossTimer">00:00:00</div>
+            </div>
+            <div class="boss-card">
+                <div class="boss-visual">
+                    <div class="boss-sprite" id="bossSprite">👾</div>
+                    <div class="boss-name" id="bossName">PHISHY EL DEVORADOR</div>
+                </div>
+                <div class="boss-stats">
+                    <div class="boss-health-bar">
+                        <div class="boss-health-fill" id="bossHealthFill" style="width: 100%"></div>
+                    </div>
+                    <div class="boss-health-text">SALUD: <span id="bossHealth">1000</span> / 1000</div>
+                    <div class="boss-attack-panel">
+                        <button id="attackBossBtn" class="boss-attack-btn">⚔️ ATACAR (50 XP)</button>
+                        <div class="boss-damage-preview" id="bossDamagePreview">Daño base: 25-75</div>
+                    </div>
+                </div>
+                <div class="boss-rewards">
+                    <span>🏆 RECOMPENSA: 500 XP | 100 MONEDAS | TÍTULO ÉLITE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logros y Tienda -->
+        <div class="achievements-showcase">
+            <div class="achievements-header">
+                <h2>🏅 GALERÍA DE LOGROS</h2>
+                <button class="toggle-achievements">▼</button>
+            </div>
+            <div class="achievements-grid" id="achievementsGrid"></div>
+        </div>
+
+        <div class="shop-showcase">
+            <div class="shop-header">
+                <h2>🛒 TIENDA DE MEJORAS</h2>
+                <button class="toggle-shop">▼</button>
+            </div>
+            <div class="shop-grid" id="shopGrid"></div>
+        </div>
+
+        <!-- MODO EXPERTO -->
+        <div class="difficulty-section" id="difficultySection">
+            <div class="difficulty-header">
+                <h2>⚔️ MODO EXPERTO - DESAFÍOS ÉLITE ⚔️</h2>
+                <div class="difficulty-unlock-badge" id="difficultyUnlockBadge">
+                    🔒 DESBLOQUEA TODAS LAS MISIONES NORMALES PARA ACCEDER
+                </div>
+            </div>
+            <div class="difficulty-selector">
+                <button class="difficulty-btn easy" data-difficulty="easy" disabled>
+                    <span class="difficulty-icon">🌱</span>
+                    <span class="difficulty-name">FÁCIL</span>
+                    <span class="difficulty-req">Requerido: 2 misiones</span>
+                </button>
+                <button class="difficulty-btn medium" data-difficulty="medium" disabled>
+                    <span class="difficulty-icon">⚡</span>
+                    <span class="difficulty-name">MEDIO</span>
+                    <span class="difficulty-req">Requerido: 5 misiones</span>
+                </button>
+                <button class="difficulty-btn hard" data-difficulty="hard" disabled>
+                    <span class="difficulty-icon">🔥</span>
+                    <span class="difficulty-name">DIFÍCIL</span>
+                    <span class="difficulty-req">Requerido: 8 misiones</span>
+                </button>
+                <button class="difficulty-btn expert" data-difficulty="expert" disabled>
+                    <span class="difficulty-icon">💀</span>
+                    <span class="difficulty-name">EXPERTO</span>
+                    <span class="difficulty-req">Requerido: 10 misiones</span>
+                </button>
+            </div>
+            <div class="expert-stats">
+                <div class="expert-stat-card">
+                    <div class="expert-stat-value" id="expertScore">0</div>
+                    <div class="expert-stat-label">PUNTUACIÓN ÉLITE</div>
+                </div>
+                <div class="expert-stat-card">
+                    <div class="expert-stat-value" id="expertLives">❤️ 3</div>
+                    <div class="expert-stat-label">VIDAS RESTANTES</div>
+                </div>
+                <div class="expert-stat-card">
+                    <div class="expert-stat-value" id="expertStreak">0</div>
+                    <div class="expert-stat-label">RACHA ÉLITE</div>
+                </div>
+                <div class="expert-stat-card">
+                    <div class="expert-stat-value" id="expertTime">00:00</div>
+                    <div class="expert-stat-label">TIEMPO TOTAL</div>
+                </div>
+            </div>
+            <div class="challenges-container">
+                <div class="challenge-group" data-difficulty="easy" id="easyChallenges">
+                    <div class="challenge-group-header">🌱 DESAFÍOS FÁCILES</div>
+                    <div class="challenge-list" id="easyChallengesList"></div>
+                </div>
+                <div class="challenge-group" data-difficulty="medium" id="mediumChallenges" style="display: none;">
+                    <div class="challenge-group-header">⚡ DESAFÍOS MEDIOS</div>
+                    <div class="challenge-list" id="mediumChallengesList"></div>
+                </div>
+                <div class="challenge-group" data-difficulty="hard" id="hardChallenges" style="display: none;">
+                    <div class="challenge-group-header">🔥 DESAFÍOS DIFÍCILES</div>
+                    <div class="challenge-list" id="hardChallengesList"></div>
+                </div>
+                <div class="challenge-group" data-difficulty="expert" id="expertChallenges" style="display: none;">
+                    <div class="challenge-group-header">💀 DESAFÍOS EXPERTO</div>
+                    <div class="challenge-list" id="expertChallengesList"></div>
+                </div>
+            </div>
+            <div class="expert-boss-arena" id="expertBossArena" style="display: none;">
+                <div class="expert-boss-header">
+                    <h3>🐉 JEFE FINAL: NEMESIS DIGITAL</h3>
+                    <div class="boss-difficulty-badge">DIFICULTAD: EXPERTO</div>
+                </div>
+                <div class="expert-boss-card">
+                    <div class="boss-visual">
+                        <div class="boss-sprite">👾</div>
+                        <div class="boss-name">CYBER DEMON</div>
+                    </div>
+                    <div class="boss-stats">
+                        <div class="boss-health-bar">
+                            <div class="boss-health-fill" id="expertBossHealthFill" style="width: 100%"></div>
+                        </div>
+                        <div class="boss-health-text">SALUD: <span id="expertBossHealth">5000</span> / 5000</div>
+                        <div class="boss-attack-options">
+                            <button class="boss-challenge-btn" id="attackWithQuestion">⚔️ DESAFIAR (Pregunta)</button>
+                            <button class="boss-challenge-btn" id="attackWithCode">💻 DESAFIAR (Código)</button>
+                            <button class="boss-challenge-btn" id="attackWithTime">⏱️ DESAFIAR (Contrarreloj)</button>
+                        </div>
+                    </div>
+                    <div class="boss-rewards">
+                        <span>🏆 RECOMPENSA: 1000 XP | 500 MONEDAS | TÍTULO "LEYENDA VIVA"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULADOR DE ATAQUES WINDOWS -->
+        <div class="windows-simulator-section" id="windowsSimulatorSection">
+            <div class="simulator-header">
+                <div class="simulator-title">
+                    <span class="windows-logo">🪟</span>
+                    <h2>SIMULADOR DE ATAQUES WINDOWS</h2>
+                    <span class="warning-symbol">⚠️</span>
+                </div>
+                <!-- BADGE DE DIFICULTAD (NUEVO) -->
+                <div class="simulator-difficulty" id="simulatorDifficulty" style="background: rgba(0,0,0,0.5); padding: 5px 12px; border-radius: 20px; font-size: 0.7rem;">
+                    🎯 NORMAL
+                </div>
+                <div class="simulator-controls">
+                    <button id="startSimulatorBtn" class="simulator-start-btn">▶ INICIAR SIMULADOR</button>
+                    <button id="resetSimulatorBtn" class="simulator-reset-btn">🔄 REINICIAR</button>
+                </div>
+            </div>
+            
+            <div class="simulator-status" id="simulatorStatus">
+                <div class="status-indicator offline"></div>
+                <span>SISTEMA EN ESPERA - HAZ CLIC EN INICIAR</span>
+            </div>
+
+            <div class="virtual-desktop" id="virtualDesktop">
+                <div class="desktop-header">
+                    <div class="desktop-title">Escritorio Virtual - Windows Security Lab</div>
+                    <div class="desktop-controls">
+                        <span class="desktop-time" id="desktopTime">14:30</span>
+                    </div>
+                </div>
+                <div class="desktop-icons">
+                    <div class="desktop-icon" data-app="documents"><div class="icon-img">📁</div><span>Documentos</span></div>
+                    <div class="desktop-icon" data-app="downloads"><div class="icon-img">📥</div><span>Descargas</span></div>
+                    <div class="desktop-icon" data-app="banking"><div class="icon-img">🏦</div><span>Banco Online</span></div>
+                    <div class="desktop-icon" data-app="email"><div class="icon-img">📧</div><span>Correo</span></div>
+                </div>
+
+                <div id="attackWindow" class="attack-window" style="display: none;">
+                    <div class="attack-window-header">
+                        <span class="attack-icon" id="attackIcon">⚠️</span>
+                        <span id="attackTitle">ALERTA DE SEGURIDAD</span>
+                        <button class="close-attack" id="closeAttackWindow">✖</button>
+                    </div>
+                    <div class="attack-window-body">
+                        <p id="attackMessage"></p>
+                        <div id="attackOptions" class="attack-options"></div>
+                        <div id="attackFeedback" class="attack-feedback"></div>
+                    </div>
+                </div>
+
+                <div id="simulatedTerminal" class="simulated-terminal" style="display: none;">
+                    <div class="terminal-header">
+                        <span>PS C:\Users\Guardian&gt;</span>
+                        <button class="close-terminal" id="closeTerminal">✖</button>
+                    </div>
+                    <div class="terminal-body" id="terminalBody">
+                        <div class="terminal-line">Sistema operativo: Windows 11 Pro</div>
+                        <div class="terminal-line">Usuario: Guardian</div>
+                        <div class="terminal-line">Tipo: Simulación de Seguridad</div>
+                        <div class="terminal-line">---</div>
+                    </div>
+                    <div class="terminal-input-line">
+                        <span class="prompt">PS&gt;</span>
+                        <input type="text" id="terminalInput" placeholder="Escribe un comando (help para ayuda)" disabled>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity-log">
+                <div class="log-header">
+                    <span>📋 REGISTRO DE ACTIVIDAD</span>
+                    <button id="clearLogBtn" class="clear-log-btn">LIMPIAR</button>
+                </div>
+                <div class="log-content" id="activityLogContent">
+                    <div class="log-entry info">[SISTEMA] Simulador listo. Haz clic en "Iniciar Simulador" para comenzar.</div>
+                </div>
+            </div>
+
+            <div class="simulator-stats">
+                <div class="sim-stat"><div class="sim-stat-value" id="attacksDetected">0</div><div class="sim-stat-label">ATAQUES DETECTADOS</div></div>
+                <div class="sim-stat"><div class="sim-stat-value" id="attacksBlocked">0</div><div class="sim-stat-label">ATAQUES BLOQUEADOS</div></div>
+                <div class="sim-stat"><div class="sim-stat-value" id="simulatorScore">0</div><div class="sim-stat-label">PUNTUACIÓN</div></div>
+                <div class="sim-stat"><div class="sim-stat-value" id="simulatorLevel">1</div><div class="sim-stat-label">NIVEL SIMULACIÓN</div></div>
+            </div>
+        </div>
+
+        <!-- Modales -->
+        <div id="lessonModal" class="modal"><div class="modal-content"><h2>🎓 ¡Lección Aprendida!</h2><p id="lessonText"></p><p id="securityTip"></p><button onclick="closeModal()">Continuar</button></div></div>
+        <div id="challengeModal" class="challenge-modal" style="display: none;"><div class="challenge-modal-content"><div class="challenge-header"><span class="challenge-icon" id="challengeIcon">⚡</span><h3 id="challengeTitle">DESAFÍO</h3><div class="challenge-timer" id="challengeTimer">⏱️ 00:00</div></div><div class="challenge-body"><p id="challengeQuestion"></p><div id="challengeOptions" class="challenge-options"></div><div id="challengeCodeArea" class="code-area" style="display: none;"><div class="code-header">📝 ANALIZA EL CÓDIGO MALICIOSO:</div><pre id="maliciousCode" class="malicious-code"></pre><div class="code-question" id="codeQuestion"></div></div><div id="challengeFeedback" class="challenge-feedback"></div></div><div class="challenge-footer"><button id="submitChallenge" class="challenge-submit-btn">RESPONDER</button><button id="cancelChallenge" class="challenge-cancel-btn">CANCELAR</button></div></div></div>
+        <div id="expertVictoryModal" class="epic-modal" style="display: none;"><div class="epic-modal-content"><div class="modal-fireworks"></div><div class="modal-icon">🏆🏆🏆</div><h2>¡VICTORIA ÉPICA!</h2><p id="victoryMessage"></p><div class="modal-rewards" id="victoryRewards"></div><button id="closeVictoryModal" class="epic-button">CONTINUAR →</button></div></div>
+        <div id="epicModal" class="epic-modal" style="display: none;"><div class="epic-modal-content"><div class="modal-fireworks"></div><div class="modal-icon">🏆</div><h2 id="modalTitle">¡MISIÓN COMPLETADA!</h2><p id="modalMessage"></p><div class="modal-rewards" id="modalRewards"></div><button id="closeEpicModal" class="epic-button">CONTINUAR →</button></div></div>
+
+        <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+    </div>
+
+    <script src="simulador.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

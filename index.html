@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🛡️ CyberSecurity Academy - Unidad Educativa Mahanaym</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para la página de inicio */
+        .home-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.05));
+            border-radius: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+        
+        .enter-btn {
+            background: linear-gradient(135deg, #00ffff, #0099ff);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Orbitron', monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            color: #000;
+            animation: pulse 2s infinite;
+        }
+        
+        .enter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .info-card {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .info-title {
+            font-size: 1.3rem;
+            color: #00ffff;
+            margin-bottom: 15px;
+        }
+        
+        .info-text {
+            color: #ccc;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tips-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tips-list li::before {
+            content: "🔒";
+        }
+        
+        .game-features {
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .game-features h2 {
+            color: #ff00ff;
+            margin-bottom: 20px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .feature {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        /* ========== SECCIÓN INSTITUCIONAL ========== */
+        .institutional-section {
+            background: linear-gradient(135deg, rgba(0, 100, 200, 0.2), rgba(0, 50, 100, 0.1));
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .school-logo {
+            margin-bottom: 20px;
+        }
+        
+        .school-logo img {
+            max-width: 120px;
+            height: auto;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+        }
+        
+        .school-name {
+            font-size: 1.8rem;
+            font-family: 'Orbitron', monospace;
+            color: #00ffff;
+            margin-bottom: 10px;
+        }
+        
+        .school-motto {
+            font-size: 1rem;
+            color: #ffaa00;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .credit-text {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .credit-text strong {
+            color: #00ffff;
+        }
+        
+        /* Glosario de términos */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .glossary-item {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .glossary-term {
+            font-weight: bold;
+            color: #00ffff;
+            margin-bottom: 5px;
+        }
+        
+        .glossary-def {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(0, 255, 255, 0.6); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 1.8rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .enter-btn { padding: 12px 30px; font-size: 1.1rem; }
+            .school-name { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    
+    <div class="home-container">
+        <!-- Sección Hero -->
+        <div class="hero-section">
+            <h1 class="hero-title">🛡️ CyberSecurity Academy</h1>
+            <p class="hero-subtitle">Aprende a protegerte en el mundo digital con nuestro simulador interactivo</p>
+            <button class="enter-btn" onclick="window.location.href='juego.html'">🎮 ENTRAR AL JUEGO 🎮</button>
+        </div>
+        
+        <!-- ========== SECCIÓN INSTITUCIONAL ========== -->
+        <div class="institutional-section">
+            <div class="school-logo">
+                <!-- REEMPLAZA "logo-colegio.png" con la ruta de tu logo -->
+                <img src="logo-colegio.png" alt="Logo Unidad Educativa Mahanaym" onerror="this.style.display='none'; this.nextSibling.style.display='block';">
+                <span style="display: none; font-size: 4rem;">🏫</span>
+            </div>
+            <h2 class="school-name">Unidad Educativa Mahanaym</h2>
+            <p class="school-motto">"Educación con Excelencia y Valores"</p>
+            <div class="credit-text">
+                <strong>✨ CREADO POR ESTUDIANTES DE LA UNIDAD EDUCATIVA MAHANAYM ✨</strong><br>
+                Proyecto de Ciberseguridad - Informática<br>
+                <span style="font-size: 0.8rem;">Año Lectivo 2025-2026</span>
+            </div>
+        </div>
+        
+        <!-- Grid de información principal -->
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">🔐</div>
+                <h3 class="info-title">¿Qué es la Ciberseguridad?</h3>
+                <p class="info-text">La ciberseguridad es el conjunto de prácticas, tecnologías y procesos diseñados para proteger sistemas, redes, programas y datos de ataques, daños o accesos no autorizados. Es como tener un escudo digital que protege tu información personal y profesional.</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">⚠️</div>
+                <h3 class="info-title">Principales Amenazas</h3>
+                <ul class="tips-list">
+                    <li><strong>Phishing:</strong> Correos falsos que roban tus datos</li>
+                    <li><strong>Malware:</strong> Software malicioso que daña tu equipo</li>
+                    <li><strong>Ransomware:</strong> Secuestra tus archivos y pide rescate</li>
+                    <li><strong>Keylogger:</strong> Registra lo que escribes para robar contraseñas</li>
+                    <li><strong>Ingeniería Social:</strong> Manipulación para obtener información confidencial</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">🛡️</div>
+                <h3 class="info-title">Cómo Proteger tus Cuentas</h3>
+                <ul class="tips-list">
+                    <li>Usa contraseñas largas y únicas para cada servicio</li>
+                    <li>Activa la autenticación de dos factores (2FA)</li>
+                    <li>No hagas clic en enlaces sospechosos</li>
+                    <li>Mantén tu software actualizado</li>
+                    <li>Usa un gestor de contraseñas</li>
+                    <li>Haz copias de seguridad periódicas</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Consejos avanzados -->
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">📱</div>
+                <h3 class="info-title">Seguridad en Dispositivos Móviles</h3>
+                <p class="info-text">Los móviles también son objetivos. Descarga apps solo de tiendas oficiales, no hagas root o jailbreak, desactiva Bluetooth cuando no lo uses y ten cuidado con las redes Wi-Fi públicas. Usa VPN en conexiones no seguras.</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">🔑</div>
+                <h3 class="info-title">Cómo Crear Contraseñas Seguras</h3>
+                <p class="info-text">Una contraseña segura debe tener al menos 12 caracteres, combinar mayúsculas, minúsculas, números y símbolos. Evita información personal como nombres o fechas de nacimiento. Usa frases largas como "MiPerroSeLlamaMax2024!"</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">📧</div>
+                <h3 class="info-title">Cómo Detectar un Phishing</h3>
+                <p class="info-text">Los correos de phishing suelen tener faltas de ortografía, crean urgencia, tienen remitentes sospechosos y enlaces que no coinciden con la web oficial. Siempre verifica la dirección del remitente antes de hacer clic.</p>
+            </div>
+        </div>
+        
+        <!-- Glosario de Términos -->
+        <div class="game-features">
+            <h2>📖 GLOSARIO DE TÉRMINOS</h2>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <div class="glossary-term">Firewall</div>
+                    <div class="glossary-def">Sistema que bloquea accesos no autorizados a tu red.</div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-term">VPN</div>
+                    <div class="glossary-def">Red privada virtual que cifra tu conexión a Internet.</div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-term">2FA</div>
+                    <div class="glossary-def">Autenticación de dos factores, una capa extra de seguridad.</div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-term">SSL/TLS</div>
+                    <div class="glossary-def">Protocolos que cifran la comunicación entre tu navegador y los sitios web.</div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-term">Hashing</div>
+                    <div class="glossary-def">Proceso que convierte datos en una cadena única e irreversible.</div>
+                </div>
+                <div class="glossary-item">
+                    <div class="glossary-term">Zero-day</div>
+                    <div class="glossary-def">Vulnerabilidad desconocida por el fabricante del software.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cómo funciona el juego -->
+        <div class="game-features">
+            <h2>🎮 ¿CÓMO FUNCIONA EL JUEGO?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <span class="feature-icon">📚</span>
+                    <h3>Misiones Normales</h3>
+                    <p>10 misiones educativas sobre ciberseguridad</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">⚔️</span>
+                    <h3>Jefe Semanal</h3>
+                    <p>Enfrenta al jefe final cada semana</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🌱⚡🔥💀</span>
+                    <h3>Modo Experto</h3>
+                    <p>4 niveles de dificultad: Fácil, Medio, Difícil, Experto</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🪟</span>
+                    <h3>Simulador Windows</h3>
+                    <p>Enfrenta ataques simulados en un escritorio virtual</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🏆</span>
+                    <h3>Logros y Tienda</h3>
+                    <p>Desbloquea logros y compra mejoras</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">📊</span>
+                    <h3>Sistema de Niveles</h3>
+                    <p>Sube de nivel ganando XP y desbloquea títulos épicos</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Datos estadísticos -->
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">📊</div>
+                <h3 class="info-title">Datos Importantes</h3>
+                <ul class="tips-list">
+                    <li>El 95% de las violaciones de datos son por error humano</li>
+                    <li>Un 81% de los ataques usan contraseñas robadas o débiles</li>
+                    <li>El phishing causa el 90% de los ataques a empresas</li>
+                    <li>Activar 2FA bloquea el 99.9% de ataques automatizados</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">🆘</div>
+                <h3 class="info-title">¿Qué hacer si te hackean?</h3>
+                <ul class="tips-list">
+                    <li>Cambia inmediatamente todas tus contraseñas</li>
+                    <li>Contacta con el soporte del servicio afectado</li>
+                    <li>Revisa tu actividad bancaria</li>
+                    <li>Escanea tu equipo con antivirus</li>
+                    <li>Activa la autenticación de dos factores</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">🔗</div>
+                <h3 class="info-title">Recursos Útiles</h3>
+                <ul class="tips-list">
+                    <li>Have I Been Pwned - Verifica si tus datos fueron filtrados</li>
+                    <li>Google Password Checkup - Comprueba contraseñas vulnerables</li>
+                    <li>VirusTotal - Analiza archivos sospechosos</li>
+                    <li>INCIBE - Ayuda en ciberseguridad en España</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Consejos para padres y docentes -->
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">👨‍👩‍👧‍👦</div>
+                <h3 class="info-title">Consejos para Padres</h3>
+                <ul class="tips-list">
+                    <li>Supervisa el tiempo de pantalla de tus hijos</li>
+                    <li>Configura control parental en dispositivos</li>
+                    <li>Enséñales a no compartir información personal</li>
+                    <li>Mantén una comunicación abierta sobre riesgos digitales</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">👩‍🏫</div>
+                <h3 class="info-title">Consejos para Docentes</h3>
+                <ul class="tips-list">
+                    <li>Integra la ciberseguridad en el currículo</li>
+                    <li>Realiza talleres prácticos con simulaciones</li>
+                    <li>Fomenta el pensamiento crítico en línea</li>
+                    <li>Mantente actualizado sobre nuevas amenazas</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">🏢</div>
+                <h3 class="info-title">Seguridad en el Colegio</h3>
+                <ul class="tips-list">
+                    <li>Usa redes Wi-Fi seguras y con contraseña</li>
+                    <li>Actualiza periódicamente los equipos</li>
+                    <li>Realiza copias de seguridad de datos importantes</li>
+                    <li>Capacita al personal en buenas prácticas</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Llamada a la acción -->
+        <div class="hero-section" style="margin-top: 20px;">
+            <h2 class="hero-title" style="font-size: 2rem;">¿Listo para convertirte en un Guardián Digital?</h2>
+            <p class="hero-subtitle">Pon a prueba tus conocimientos y aprende a defenderte de ataques reales</p>
+            <button class="enter-btn" onclick="window.location.href='juego.html'">🚀 COMENZAR AVENTURA 🚀</button>
+        </div>
+        
+        <div class="footer">
+            <p>🛡️ CyberSecurity Academy - Unidad Educativa Mahanaym | Proyecto de Ciberseguridad 🛡️</p>
+            <p>⚠️ Todas las simulaciones son completamente seguras y con fines educativos ⚠️</p>
+            <p>📧 Contacto: informatica@mahanaym.edu.ec | © 2024 - Todos los derechos reservados</p>
+        </div>
+    </div>
+    
+    <script>
+        // Sistema de partículas simple para la página de inicio
+        class SimpleParticleSystem {
+            constructor() {
+                this.canvas = document.getElementById('particleCanvas');
+                if (!this.canvas) return;
+                this.ctx = this.canvas.getContext('2d');
+                this.particles = [];
+                this.init();
+            }
+            init() {
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+                this.animate();
+                setInterval(() => this.spawnParticle(), 300);
+            }
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+            spawnParticle() {
+                this.particles.push({
+                    x: Math.random() * this.canvas.width,
+                    y: this.canvas.height + 10,
+                    size: Math.random() * 3 + 1,
+                    speedY: -Math.random() * 2 - 1,
+                    speedX: (Math.random() - 0.5) * 1,
+                    color: `rgba(0, ${Math.random() * 100 + 155}, 255, ${Math.random() * 0.5})`
+                });
+            }
+            animate() {
+                if (!this.ctx) return;
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                for (let i = 0; i < this.particles.length; i++) {
+                    const p = this.particles[i];
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    this.ctx.fillStyle = p.color;
+                    this.ctx.fillRect(p.x, p.y, p.size, p.size);
+                    if (p.y < -10 || p.x < -10 || p.x > this.canvas.width + 10) {
+                        this.particles.splice(i, 1);
+                        i--;
+                    }
+                }
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            new SimpleParticleSystem();
+        });
+    </script>
+</body>
+</html>
